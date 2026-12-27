@@ -19,6 +19,11 @@ CACHE = ROOT / "_cache"
 SITE = "https://functionalcookies.com"
 NAME = "Functional Cookies"
 TAGLINE = "Motorsport photography"
+INSTAGRAM = "https://www.instagram.com/functionalcookies/"
+IG_ICON = ('<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" '
+           'stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/>'
+           '<circle cx="12" cy="12" r="4.5"/>'
+           '<circle cx="17.4" cy="6.6" r="1.3" fill="currentColor" stroke="none"/></svg>')
 
 WIDTHS = [640, 1280, 1920, 2560]   # page-sized versions
 TILE = 1024                        # full-resolution tiles for the zoom viewer
@@ -199,7 +204,8 @@ def page(title, body, path, desc="", image=None, script=False):
 <link rel="stylesheet" href="/assets/style.css">
 {js}</head>
 <body>
-<header class="site"><a href="/">{NAME}</a><p>{TAGLINE}</p></header>
+<header class="site"><a href="/">{NAME}</a>
+<div><p>{TAGLINE}</p><a class="ig" href="{INSTAGRAM}" rel="me" aria-label="Functional Cookies on Instagram">{IG_ICON}</a></div></header>
 <main>
 {body}
 </main>

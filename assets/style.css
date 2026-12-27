@@ -43,12 +43,15 @@ h1, h2, h3 {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   gap: .25rem 2rem;
   padding: 1.5rem var(--edge);
 }
 .site p { margin: 0; color: var(--quiet); font-size: .9375rem; }
 .site a { font-stretch: 118%; font-weight: 700; font-size: 1.125rem; text-decoration: none; }
+.site div { display: flex; align-items: center; gap: .5rem; }
+.site .ig { display: grid; place-items: center; width: 44px; height: 44px; margin: -10px -10px -10px 0; color: #fff; }
+.site .ig:hover { color: var(--flag); }
 footer.site { margin-top: 6rem; border-top: 1px solid var(--line); }
 
 .meta {
