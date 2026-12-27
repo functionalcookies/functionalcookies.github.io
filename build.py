@@ -109,6 +109,11 @@ def process(path):
     return dict(dir=out, url=f"/media/{out.name}", w=w, h=h_, levels=levels, widths=widths)
 
 
+def asset(name):
+    """Versioned address, so browsers fetch a changed file instead of a saved copy."""
+    return f"/assets/{name}?v={hashlib.sha256((ROOT / 'assets' / name).read_bytes()).hexdigest()[:10]}"
+
+
 def img(p, alt, sizes, eager=False):
     srcset = ", ".join(f"{p['url']}/{x}.webp {x}w" for x in p["widths"])
     mid = min(p["widths"], key=lambda x: abs(x - 1280))
@@ -186,7 +191,7 @@ def read_post(folder):
 def page(title, body, path, desc="", image=None, script=None):
     full = f"{title} | {NAME}" if title else f"{NAME} | {TAGLINE}"
     og = f'<meta property="og:image" content="{SITE}{image}">\n' if image else ""
-    js = f'<script src="/assets/{script}" defer></script>\n' if script else ""
+    js = f'<script src="{asset(script)}" defer></script>\n' if script else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -201,7 +206,7 @@ def page(title, body, path, desc="", image=None, script=None):
 <meta name="twitter:card" content="summary_large_image">
 {og}<link rel="canonical" href="{SITE}{path}">
 <link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="{asset("style.css")}">
 {js}</head>
 <body>
 <header class="site"><a href="/">{NAME}</a>

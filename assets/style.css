@@ -78,24 +78,33 @@ footer.site { margin-top: 6rem; border-top: 1px solid var(--line); }
 .posts article > p:last-child:not(.meta) { margin: .6rem 0 0; max-width: 45ch; }
 
 /* Home: see-through date slider on the right edge */
-.timeline { --h: min(50vh, 24rem); --knob: 18px; position: fixed; z-index: 1; right: 0; top: calc(50vh - var(--h) / 2); height: var(--h); }
-.timeline input {
-  appearance: none; -webkit-appearance: none; writing-mode: vertical-lr; direction: ltr;
-  display: block; width: 40px; height: 100%; margin: 0; background: none;
-  opacity: .5; cursor: pointer; touch-action: none; transition: opacity .15s;
+.timeline {
+  --h: min(50vh, 24rem); position: fixed; z-index: 1; right: 0; top: calc(50vh - var(--h) / 2);
+  width: 40px; height: var(--h); opacity: .5; cursor: pointer; touch-action: none;
+  -webkit-user-select: none; user-select: none; transition: opacity .15s;
 }
-.timeline:hover input, .timeline.moving input, .timeline input:focus-visible, .timeline input:active { opacity: 1; }
-.timeline input:focus-visible { outline-offset: -4px; }
-.timeline input::-webkit-slider-runnable-track { width: 4px; height: 100%; border-radius: 2px; background: rgb(255 255 255 / .35); box-shadow: 0 0 0 1px rgb(0 0 0 / .25); }
-.timeline input::-moz-range-track { width: 4px; height: 100%; border-radius: 2px; background: rgb(255 255 255 / .35); box-shadow: 0 0 0 1px rgb(0 0 0 / .25); }
-.timeline input::-webkit-slider-thumb { -webkit-appearance: none; width: var(--knob); height: var(--knob); margin-left: -7px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .4); }
-.timeline input::-moz-range-thumb { width: var(--knob); height: var(--knob); border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .4); }
-.timeline output {
-  position: absolute; right: 100%; top: calc(var(--knob) / 2 + var(--at, 0) * (100% - var(--knob)));
-  transform: translateY(-50%); padding: .2rem .6rem; border-radius: 4px; background: rgb(13 15 17 / .7);
-  font-size: .875rem; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .15s;
+.timeline::before {
+  content: ""; position: absolute; inset: 0 18px; border-radius: 2px;
+  background: rgb(255 255 255 / .35); box-shadow: 0 0 0 1px rgb(0 0 0 / .25);
 }
-.timeline:hover output, .timeline.moving output, .timeline input:focus-visible + output, .timeline input:active + output { opacity: 1; }
+.timeline .knob { position: absolute; left: 0; width: 40px; height: 44px; margin-top: -22px; touch-action: none; }
+.timeline .knob::before {
+  content: ""; position: absolute; inset: 13px 11px; border-radius: 50%;
+  background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .4);
+}
+.timeline .knob:focus-visible { outline-offset: -4px; }
+.timeline span {
+  position: absolute; right: 100%; top: 50%; transform: translateY(-50%); padding: .2rem .6rem;
+  border-radius: 4px; background: rgb(13 15 17 / .7); font-size: .875rem; line-height: 1.65;
+  white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .15s;
+}
+.timeline:hover, .timeline.moving, .timeline.dragging, .timeline:focus-within { opacity: 1; }
+.timeline:hover span, .timeline.moving span, .timeline.dragging span, .knob:focus-visible span { opacity: 1; }
+/* On touch screens only the knob can be grabbed, so swipes along the edge still scroll the page */
+@media (pointer: coarse) {
+  .timeline { pointer-events: none; }
+  .timeline .knob { pointer-events: auto; }
+}
 
 /* Post */
 .post > header { padding: clamp(2rem, 7vh, 5rem) var(--edge) clamp(1.5rem, 4vh, 3rem); }
