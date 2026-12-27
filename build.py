@@ -183,10 +183,10 @@ def read_post(folder):
 
 # ---------- pages ----------
 
-def page(title, body, path, desc="", image=None, script=False):
+def page(title, body, path, desc="", image=None, script=None):
     full = f"{title} | {NAME}" if title else f"{NAME} | {TAGLINE}"
     og = f'<meta property="og:image" content="{SITE}{image}">\n' if image else ""
-    js = '<script src="/assets/viewer.js" defer></script>\n' if script else ""
+    js = f'<script src="/assets/{script}" defer></script>\n' if script else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -277,9 +277,9 @@ def build(out, folders):
         body = (f'<article class="post"><header><h1>{esc(p["title"])}</h1>{when(p)}</header>'
                 f'<div class="body">{p["body"]}</div></article>')
         (d / "index.html").write_text(page(p["title"], body, f'/posts/{p["slug"]}/',
-            p.get("summary", ""), f'{p["cover"]["url"]}/social.jpg', True), encoding="utf-8")
+            p.get("summary", ""), f'{p["cover"]["url"]}/social.jpg', "viewer.js"), encoding="utf-8")
     image = f'{posts[0]["cover"]["url"]}/social.jpg' if posts else None
-    (out / "index.html").write_text(page("", home(posts), "/", image=image), encoding="utf-8")
+    (out / "index.html").write_text(page("", home(posts), "/", image=image, script="timeline.js"), encoding="utf-8")
     print(f"Built {len(posts)} post(s) into {out}, photos {size / 1024**2:.0f} MB")
     if size > SIZE_WARNING:
         print("WARNING: close to GitHub Pages' 1 GB site limit; move photos to other hosting soon.")
