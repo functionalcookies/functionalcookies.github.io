@@ -1,0 +1,15 @@
+# Generated locally
+_cache/
+_preview/
+__pycache__/
+
+# Unpublished posts stay on this computer
+content/drafts/
+
+# Original photos stay on this computer; only processed copies are published
+content/**/*.[jJ][pP][gG]
+content/**/*.[jJ][pP][eE][gG]
+content/**/*.[pP][nN][gG]
+content/**/*.[tT][iI][fF]
+content/**/*.[tT][iI][fF][fF]
+content/**/*.[wW][eE][bB][pP]
