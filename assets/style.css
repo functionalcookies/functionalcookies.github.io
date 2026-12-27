@@ -84,7 +84,7 @@ footer.site { margin-top: 6rem; border-top: 1px solid var(--line); }
   display: block; width: 40px; height: 100%; margin: 0; background: none;
   opacity: .5; cursor: pointer; touch-action: none; transition: opacity .15s;
 }
-.timeline:hover input, .timeline input:focus-visible, .timeline input:active { opacity: 1; }
+.timeline:hover input, .timeline.moving input, .timeline input:focus-visible, .timeline input:active { opacity: 1; }
 .timeline input:focus-visible { outline-offset: -4px; }
 .timeline input::-webkit-slider-runnable-track { width: 4px; height: 100%; border-radius: 2px; background: rgb(255 255 255 / .35); box-shadow: 0 0 0 1px rgb(0 0 0 / .25); }
 .timeline input::-moz-range-track { width: 4px; height: 100%; border-radius: 2px; background: rgb(255 255 255 / .35); box-shadow: 0 0 0 1px rgb(0 0 0 / .25); }
@@ -95,7 +95,7 @@ footer.site { margin-top: 6rem; border-top: 1px solid var(--line); }
   transform: translateY(-50%); padding: .2rem .6rem; border-radius: 4px; background: rgb(13 15 17 / .7);
   font-size: .875rem; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .15s;
 }
-.timeline:hover output, .timeline input:focus-visible + output, .timeline input:active + output { opacity: 1; }
+.timeline:hover output, .timeline.moving output, .timeline input:focus-visible + output, .timeline input:active + output { opacity: 1; }
 
 /* Post */
 .post > header { padding: clamp(2rem, 7vh, 5rem) var(--edge) clamp(1.5rem, 4vh, 3rem); }

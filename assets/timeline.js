@@ -1,31 +1,43 @@
-// Home page: a see-through slider that sorts the posts by date.
-// Top = newest first, bottom = oldest first; in between, the sets closest to that date lead.
+// Home page: a see-through date slider that stays in step with the page's scroll bar.
+// Posts run newest to oldest, so scrolling moves the slider and dragging it scrolls the page.
 (() => {
-  const list = document.querySelector(".posts");
-  if (!list) return;
-  const posts = [...list.children].map(el => {
-    const time = el.querySelector("time");
-    const [y, m, d = 1] = time.dateTime.split("-").map(Number);
-    return { el, label: time.textContent, at: Date.UTC(y, m - 1, d) };
-  });
-  const stops = posts.filter((p, i) => !i || p.at !== posts[i - 1].at);   // already newest first
-  if (stops.length < 2) return;
+  const dates = [...document.querySelectorAll(".posts time")].map(t => t.textContent);
+  if (dates.length < 2) return;
 
   const rail = document.createElement("div");
   rail.className = "timeline";
-  rail.innerHTML = '<input type="range" min="0" step="1" value="0" autocomplete="off" ' +
-    'aria-label="Sort photos by date" aria-orientation="vertical"><output aria-hidden="true"></output>';
+  rail.innerHTML = '<input type="range" min="0" max="100" step="any" value="0" autocomplete="off" ' +
+    'aria-label="Scroll photos by date" aria-orientation="vertical"><output aria-hidden="true"></output>';
   const [input, label] = rail.children;
-  input.max = stops.length - 1;
+  const root = document.documentElement;
+  const range = () => root.scrollHeight - root.clientHeight;
+  let timer;
 
-  function sort() {
-    const i = +input.value, { at, label: text } = stops[i];
+  function sync() {
+    const max = range();
+    rail.hidden = max < 1;
+    if (rail.hidden) return;
+    const at = Math.min(1, Math.max(0, window.scrollY / max));
+    // Leave the knob alone if it is already within a pixel, so a drag stays smooth.
+    if (Math.abs(input.value / 100 - at) * max > 1) input.value = at * 100;
+    const text = dates[Math.min(dates.length - 1, Math.floor(at * dates.length))];
     label.textContent = text;
-    rail.style.setProperty("--at", i / (stops.length - 1));
     input.setAttribute("aria-valuetext", text);
-    list.append(...[...posts].sort((a, b) => Math.abs(a.at - at) - Math.abs(b.at - at)).map(p => p.el));
+    rail.style.setProperty("--at", at);
   }
-  input.addEventListener("input", () => { sort(); window.scrollTo({ top: 0 }); });
+
+  input.addEventListener("input", () => {
+    window.scrollTo({ top: input.value / 100 * range(), behavior: "instant" });
+    sync();
+  });
+  window.addEventListener("scroll", () => {
+    sync();
+    rail.classList.add("moving");        // show the date briefly while scrolling
+    clearTimeout(timer);
+    timer = setTimeout(() => rail.classList.remove("moving"), 900);
+  }, { passive: true });
   document.body.append(rail);
-  sort();
+  new ResizeObserver(sync).observe(document.body);
+  window.addEventListener("resize", sync);
+  sync();
 })();
