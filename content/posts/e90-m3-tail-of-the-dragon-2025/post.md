@@ -2,17 +2,17 @@
 title: E90 M3 at Tail of the Dragon
 date: 2025-10
 location: Tail of the Dragon
-summary: Silver BMW E90 M3 on Volk Racing TE37s
+summary: BMW E90 M3 on Volk Racing TE37s
 cover: DSC09146-3.jpg
-cover_alt: Silver E90 M3 with its headlights on in front of a mossy stone wall
+cover_alt: E90 M3 with its headlights on in front of a mossy stone wall
 ---
 
-![Silver E90 M3 parked on gravel below a green hillside](DSC09145-2.jpg)
+![E90 M3 parked on gravel below a green hillside](DSC09145-2.jpg)
 
 BMW E90 M3 on Volk Racing TE37 wheels and Bridgestone Potenza tyres.
 
-![Nose of the silver E90 M3 with a black Nissan Z behind it](DSC09138-1.jpg)
-![Silver E90 M3 with its headlights on in front of a mossy stone wall](DSC09146-3.jpg)
+![Nose of the E90 M3 with a black Nissan Z behind it](DSC09138-1.jpg)
+![E90 M3 with its headlights on in front of a mossy stone wall](DSC09146-3.jpg)
 
 ![Side of the E90 M3 beside a moss-covered bank](DSC09157-4.jpg)
 ![Rear doors and wing of the E90 M3 beside mossy rocks](DSC09169-7.jpg)
